@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Careers at AirOps</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest: #002910;
+      --deep-forest: #00250e;
+      --mid-green: #008c44;
+      --brand-green: #057a28;
+      --ig: #00ff64;
+      --off-white: #F8FFFA;
+      --on-dark: #f8fffa;
+      --tint: #eef9f3;
+      --border: #d4e8da;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Saans', Inter, sans-serif; background: #fff; color: var(--forest); overflow-x: hidden; }
+
+    .eyebrow {
+      font-family: 'Saans Mono', 'DM Mono', monospace;
+      font-size: 14px; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.84px;
+      color: var(--mid-green);
+      display: inline-flex; align-items: center; width: fit-content;
+    }
+    .eyebrow.dk { color: #c0ffd2; }
+
+    .serif { font-family: 'Serrif VF', Georgia, serif; font-weight: 400; display: block; }
+    .sans  { font-family: 'Saans', Inter, sans-serif;  font-weight: 500; display: block; }
+
+    .pill {
+      font-family: 'Saans Mono', 'DM Mono', monospace;
+      font-size: 13px; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.84px;
+      padding: 8px 16px; border: 1px solid; border-radius: 5px;
+      display: inline-flex; align-items: center; width: fit-content;
+      cursor: pointer; transition: background .12s, color .12s; background: none;
+      white-space: nowrap;
+    }
+    .pill-lt  { border-color: var(--mid-green); color: var(--forest); background: var(--off-white); }
+    .pill-lt:hover { background: var(--tint); }
+    .pill-on  { background: var(--forest); border-color: var(--forest); color: var(--off-white); }
+
+    .btn-p {
+      font-family: 'Saans', Inter, sans-serif; font-size: 15px; font-weight: 500;
+      padding: 13px 28px; border-radius: 58px;
+      background: var(--ig); color: var(--forest); border: none;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; transition: opacity .15s;
+    }
+    .btn-p:hover { opacity: .82; }
+
+    .btn-o {
+      font-family: 'Saans', Inter, sans-serif; font-size: 15px; font-weight: 500;
+      padding: 12px 28px; border-radius: 0;
+      background: transparent; color: var(--forest); border: 1px solid var(--forest);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; transition: background .12s;
+    }
+    .btn-o:hover { background: var(--tint); }
+
+    .btn-od {
+      font-family: 'Saans', Inter, sans-serif; font-size: 15px; font-weight: 500;
+      padding: 12px 28px; border-radius: 0;
+      background: transparent; color: var(--on-dark); border: 1px solid rgba(248,255,250,.3);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; transition: border-color .15s;
+    }
+    .btn-od:hover { border-color: var(--on-dark); }
+
+    .canvas {
+      background-color: #fff;
+      background-image: radial-gradient(var(--border) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+    @media(max-width:768px){ .wrap { padding: 0 24px; } }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--deep-forest); border-bottom: 1px solid var(--brand-green);
+      padding: 0 48px; height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { color: var(--on-dark); display: flex; }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-link { font-size: 14px; color: rgba(248,255,250,.55); text-decoration: none; transition: color .12s; }
+    .nav-link:hover { color: var(--on-dark); }
+    @media(max-width:768px){ nav { padding: 0 24px; } .nav-links { display: none; } }
+
+    /* ── HERO ── */
+    .hero { padding: 88px 48px 80px; }
+    .hero-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .hero h1 { font-size: clamp(48px,5.5vw,76px); line-height: 1.0; margin: 20px 0 24px; }
+    .hero-body { font-size: 17px; line-height: 1.65; color: #3a5240; max-width: 460px; margin-bottom: 36px; }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    .stat { background: var(--deep-forest); padding: 32px 28px; display: flex; flex-direction: column; gap: 6px; }
+    .stat.a2 { background: var(--forest); }
+    .stat.a3 { background: var(--brand-green); }
+    .stat-n { font-family: 'Serrif VF', Georgia, serif; font-size: 44px; font-weight: 400; color: var(--on-dark); line-height: 1; }
+    .stat-l { font-family: 'Saans Mono', 'DM Mono', monospace; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .84px; color: #c0ffd2; }
+    .stat.a3 .stat-l { color: rgba(248,255,250,.7); }
+    @media(max-width:1024px){ .hero-inner { grid-template-columns: 1fr; gap: 48px; } .stats { grid-template-columns: repeat(4,1fr); } }
+    @media(max-width:640px){ .hero { padding: 56px 24px 48px; } .stats { grid-template-columns: repeat(2,1fr); } }
+
+    /* ── TICKER ── */
+    .ticker { background: var(--forest); border-top: 1px solid var(--brand-green); border-bottom: 1px solid var(--brand-green); padding: 13px 0; overflow: hidden; }
+    .t-track { display: flex; animation: tick 32s linear infinite; white-space: nowrap; width: max-content; }
+    .t-item { font-family: 'Saans Mono','DM Mono',monospace; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .84px; color: var(--on-dark); padding: 0 28px; display: inline-flex; align-items: center; gap: 10px; }
+    .t-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--ig); flex-shrink: 0; }
+    @keyframes tick { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+    /* ── SECTION SHELL ── */
+    .sec { padding: 88px 48px; }
+    .sec-hd { margin-bottom: 52px; }
+    .sec-hd .eyebrow { margin-bottom: 14px; }
+    .sec-ttl { font-size: clamp(34px,3.8vw,52px); line-height: 1.05; }
+    @media(max-width:640px){ .sec { padding: 56px 24px; } }
+
+    /* ── VALUES ── */
+    .val-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 2px; }
+    .val-card { background: #fff; border: 1px solid var(--border); padding: 28px 20px; display: flex; flex-direction: column; gap: 14px; }
+    .val-icon { width: 36px; height: 36px; background: var(--forest); display: flex; align-items: center; justify-content: center; color: var(--ig); font-size: 18px; flex-shrink: 0; }
+    .val-name { font-family: 'Serrif VF',Georgia,serif; font-size: 18px; font-weight: 400; color: var(--forest); line-height: 1.25; }
+    .val-desc { font-size: 13px; line-height: 1.65; color: #3a5240; flex: 1; }
+    @media(max-width:1024px){ .val-grid { grid-template-columns: repeat(3,1fr); } }
+    @media(max-width:640px){ .val-grid { grid-template-columns: repeat(2,1fr); } }
+
+    /* ── CAROUSEL ── */
+    .car-hd { padding: 64px 48px 36px; max-width: 1200px; margin: 0 auto; }
+    .car-hd .eyebrow { margin-bottom: 14px; }
+    .car-ttl { font-size: clamp(34px,3.8vw,52px); line-height: 1.05; }
+    .car-track {
+      display: flex; gap: 8px; overflow-x: auto; padding: 0 48px 40px;
+      scroll-behavior: smooth; scrollbar-width: none; -ms-overflow-style: none;
+      overscroll-behavior-x: contain;
+    }
+    .car-track::-webkit-scrollbar { display: none; }
+    .car-slide { flex-shrink: 0; width: 480px; height: 360px; overflow: hidden; position: relative; }
+    .car-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .car-cap { position: absolute; bottom: 0; left: 0; right: 0; padding: 14px 18px; background: linear-gradient(transparent,rgba(0,37,14,.72)); font-family: 'Saans Mono','DM Mono',monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .84px; color: var(--on-dark); }
+    .car-ctrl { display: flex; gap: 8px; padding: 0 48px 64px; }
+    .car-btn { width: 44px; height: 44px; border: 1px solid var(--forest); background: transparent; color: var(--forest); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: background .12s, color .12s; }
+    .car-btn:hover { background: var(--forest); color: var(--on-dark); }
+    @media(max-width:640px){ .car-hd { padding: 48px 24px 28px; } .car-slide { width: 300px; height: 225px; } .car-track,.car-ctrl { padding-left: 24px; padding-right: 24px; } }
+
+    /* ── BENEFITS ── */
+    .ben-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 2px; }
+    .ben-card { background: #fff; border: 1px solid var(--border); padding: 26px 22px; display: flex; flex-direction: column; gap: 10px; }
+    .ben-icon { font-size: 20px; color: var(--mid-green); }
+    .ben-name { font-family: 'Serrif VF',Georgia,serif; font-size: 16px; font-weight: 400; color: var(--forest); }
+    .ben-desc { font-size: 13px; line-height: 1.6; color: #3a5240; }
+    @media(max-width:1024px){ .ben-grid { grid-template-columns: repeat(2,1fr); } }
+    @media(max-width:480px){ .ben-grid { grid-template-columns: 1fr; } }
+
+    /* ── JOBS ── */
+    .dept-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+    .jobs-meta { font-family: 'Saans Mono','DM Mono',monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .84px; color: #3a5240; margin-bottom: 12px; }
+    .job-list { display: flex; flex-direction: column; }
+    .job-item { border-top: 1px solid var(--border); padding: 18px 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; text-decoration: none; color: inherit; transition: padding .1s, background .1s, margin .1s; }
+    .job-item:last-child { border-bottom: 1px solid var(--border); }
+    .job-item:hover { background: var(--tint); margin: 0 -16px; padding: 18px 16px; }
+    .job-ttl { font-size: 16px; font-weight: 500; color: var(--forest); margin-bottom: 4px; }
+    .job-meta2 { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .job-dept { font-family: 'Saans Mono','DM Mono',monospace; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .84px; color: var(--mid-green); }
+    .job-loc { font-size: 13px; color: #3a5240; display: flex; align-items: center; gap: 3px; }
+    .job-arr { font-size: 18px; color: var(--mid-green); flex-shrink: 0; }
+
+    /* ── PROCESS ── */
+    .proc-sec { padding: 88px 48px; background: var(--deep-forest); border-top: 1px solid var(--brand-green); border-bottom: 1px solid var(--brand-green); }
+    .proc-inner { max-width: 1200px; margin: 0 auto; }
+    .proc-hd { margin-bottom: 52px; }
+    .proc-hd .eyebrow { margin-bottom: 14px; }
+    .proc-ttl { font-size: clamp(34px,3.8vw,52px); line-height: 1.05; color: var(--on-dark); }
+    .steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 2px; }
+    .step { background: rgba(255,255,255,.03); border: 1px solid var(--brand-green); padding: 32px 24px; display: flex; flex-direction: column; gap: 14px; }
+    .step-n { font-family: 'Saans Mono','DM Mono',monospace; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .84px; color: #c0ffd2; }
+    .step-i { font-size: 26px; color: var(--ig); }
+    .step-nm { font-family: 'Serrif VF',Georgia,serif; font-size: 21px; font-weight: 400; color: var(--on-dark); line-height: 1.2; }
+    .step-d { font-size: 13px; line-height: 1.65; color: rgba(248,255,250,.6); flex: 1; }
+    @media(max-width:1024px){ .steps { grid-template-columns: repeat(2,1fr); } }
+    @media(max-width:560px){ .steps { grid-template-columns: 1fr; } .proc-sec { padding: 56px 24px; } }
+
+    /* ── CTA ── */
+    .cta-sec { padding: 96px 48px; background: var(--forest); text-align: center; }
+    .cta-in { max-width: 600px; margin: 0 auto; }
+    .cta-sec .eyebrow { margin: 0 auto 18px; }
+    .cta-ttl { font-size: clamp(40px,5vw,64px); line-height: 1.0; margin-bottom: 22px; }
+    .cta-body { font-size: 16px; line-height: 1.65; color: rgba(248,255,250,.6); margin-bottom: 36px; }
+    .cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    @media(max-width:640px){ .cta-sec { padding: 64px 24px; } }
+
+    /* ── FOOTER ── */
+    footer { background: var(--deep-forest); border-top: 1px solid var(--brand-green); padding: 56px 48px 0; }
+    .ft-row { max-width: 1200px; margin: 0 auto; display: flex; align-items: flex-start; justify-content: space-between; padding-bottom: 48px; border-bottom: 1px solid rgba(5,122,40,.25); flex-wrap: wrap; gap: 32px; }
+    .ft-logo { color: var(--on-dark); }
+    .ft-links { display: flex; gap: 28px; flex-wrap: wrap; align-items: center; }
+    .ft-link { font-size: 13px; color: rgba(248,255,250,.45); text-decoration: none; transition: color .12s; }
+    .ft-link:hover { color: var(--on-dark); }
+    .ft-base { max-width: 1200px; margin: 0 auto; padding: 20px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .ft-copy { font-family: 'Saans Mono','DM Mono',monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .84px; color: rgba(248,255,250,.25); }
+    .ft-wm { border-top: 1px solid rgba(5,122,40,.15); overflow: hidden; line-height: 0; }
+    .ft-wm svg { display: block; color: rgba(5,122,40,.1); width: 100%; height: auto; }
+    @media(max-width:640px){ footer { padding: 48px 24px 0; } }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="https://airops.com" class="nav-logo">
+    <svg xmlns="http://www.w3.org/2000/svg" width="100" viewBox="0 0 100 32" fill="none" aria-label="AirOps">
+      <path d="M14.2683 8.35377V11.2588C12.9587 9.16447 10.9253 7.88086 8.40935 7.88086C3.03288 7.88086 0 11.833 0 17.1364C0 22.4735 3.06735 26.5608 8.47828 26.5608C10.9942 26.5608 12.9931 25.2772 14.2683 23.1829V26.0879H18.473V8.35377H14.2683ZM9.30543 23.0478C6.23809 23.0478 4.48039 20.2441 4.48039 17.1364C4.48039 14.0963 6.20362 11.4277 9.37436 11.4277C11.9937 11.4277 14.2339 13.2856 14.2339 17.0688C14.2339 20.7846 12.0971 23.0478 9.30543 23.0478Z" fill="currentColor"/>
+      <path d="M22.0938 8.35547V26.0896H26.5741V8.35547H22.0938Z" fill="currentColor"/>
+      <path d="M34.832 12.7461V8.3548H30.3516V26.0889H34.832V15.9551C34.832 13.3541 36.6586 12.307 38.3818 12.307C39.3813 12.307 40.4152 12.5772 40.9666 12.7799V8.05078C38.0372 8.05078 35.6246 9.77353 34.832 12.7461Z" fill="currentColor"/>
+      <path d="M42.0625 13.7594C42.0625 19.2655 45.9225 23.1839 51.4713 23.1839C57.0546 23.1839 60.8804 19.2655 60.8804 13.7594C60.8804 8.35475 57.0546 4.50391 51.4713 4.50391C45.9225 4.50391 42.0625 8.35475 42.0625 13.7594ZM56.3998 13.7594C56.3998 17.2049 54.5042 19.6708 51.4713 19.6708C48.404 19.6708 46.5429 17.2049 46.5429 13.7594C46.5429 10.4491 48.404 8.05073 51.4713 8.05073C54.5042 8.05073 56.3998 10.4491 56.3998 13.7594Z" fill="currentColor"/>
+      <path d="M73.3738 7.88086C70.7545 7.88086 68.6177 9.40093 67.4804 11.833V8.35377H63V31.9993H67.4804V22.9127C68.7556 25.1083 71.1336 26.5608 73.6496 26.5608C78.5435 26.5608 81.9555 22.8113 81.9555 17.4404C81.9555 11.7993 78.4057 7.88086 73.3738 7.88086ZM72.5811 23.2505C69.5827 23.2505 67.4804 20.7846 67.4804 17.2715C67.4804 13.6571 69.5827 11.1237 72.5811 11.1237C75.4417 11.1237 77.4751 13.7247 77.4751 17.4066C77.4751 20.8521 75.4417 23.2505 72.5811 23.2505Z" fill="currentColor"/>
+      <path d="M83.3906 19.9401C83.3906 23.1491 86.2856 26.5608 92.0757 26.5608C97.9002 26.5608 100.003 23.2167 100.003 20.6157C100.003 16.6297 95.212 15.9203 92.0068 15.3123C89.8355 14.9407 88.4569 14.6367 88.4569 13.4207C88.4569 12.0357 90.0078 11.1575 91.6621 11.1575C93.9023 11.1575 94.7639 12.6775 94.8329 14.2989H99.3133C99.3133 11.6641 97.4177 7.88086 91.5587 7.88086C86.4924 7.88086 83.9765 10.6845 83.9765 13.6909C83.9765 17.9809 88.836 18.42 92.0412 19.028C93.9023 19.3658 95.5221 19.7712 95.5221 21.0886C95.5221 22.406 93.9368 23.2842 92.248 23.2842C90.6626 23.2842 87.871 22.406 87.871 19.9401H83.3906Z" fill="currentColor"/>
+      <path d="M24.4093 6.19288C22.5697 6.19288 21.25 4.89943 21.25 3.13563C21.25 1.37184 22.5697 0 24.4093 0C26.1688 0 27.5685 1.37184 27.5685 3.13563C27.5685 4.89943 26.1688 6.19288 24.4093 6.19288Z" fill="currentColor"/>
+    </svg>
+  </a>
+  <div class="nav-links">
+    <a href="#values" class="nav-link">Values</a>
+    <a href="#benefits" class="nav-link">Benefits</a>
+    <a href="#team" class="nav-link">Team</a>
+    <a href="#roles" class="nav-link">Open Roles</a>
+  </div>
+  <a href="#roles" class="btn-p" style="font-size:13px;padding:10px 20px;">View open roles <i class="ri-arrow-right-line"></i></a>
+</nav>
+
+<!-- HERO -->
+<section class="hero canvas">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Careers at AirOps</div>
+      <h1>
+        <span class="serif">Build the future</span>
+        <span class="sans">of AI-powered work</span>
+      </h1>
+      <p class="hero-body">We're a team of builders, thinkers, and operators on a mission to make AI work for every business. Join us and help shape how the world gets things done.</p>
+      <div class="hero-ctas">
+        <a href="#roles" class="btn-p">See open roles <i class="ri-arrow-down-line"></i></a>
+        <a href="https://airops.com/about" class="btn-o">About AirOps</a>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-n">120+</div><div class="stat-l">Team members</div></div>
+      <div class="stat a2"><div class="stat-n">25+</div><div class="stat-l">Open roles</div></div>
+      <div class="stat a3"><div class="stat-n">$70M+</div><div class="stat-l">Raised to date</div></div>
+      <div class="stat"><div class="stat-n">Remote</div><div class="stat-l">First culture</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="t-track">
+    <span class="t-item"><span class="t-dot"></span>Airbnb</span>
+    <span class="t-item"><span class="t-dot"></span>Notion</span>
+    <span class="t-item"><span class="t-dot"></span>Grammarly</span>
+    <span class="t-item"><span class="t-dot"></span>HubSpot</span>
+    <span class="t-item"><span class="t-dot"></span>Rippling</span>
+    <span class="t-item"><span class="t-dot"></span>Webflow</span>
+    <span class="t-item"><span class="t-dot"></span>Ramp</span>
+    <span class="t-item"><span class="t-dot"></span>Wiz</span>
+    <span class="t-item"><span class="t-dot"></span>Klaviyo</span>
+    <span class="t-item"><span class="t-dot"></span>Vanta</span>
+    <span class="t-item"><span class="t-dot"></span>Brex</span>
+    <span class="t-item"><span class="t-dot"></span>Asana</span>
+    <span class="t-item"><span class="t-dot"></span>ClickUp</span>
+    <span class="t-item"><span class="t-dot"></span>Sprout Social</span>
+    <span class="t-item"><span class="t-dot"></span>Upwork</span>
+    <span class="t-item"><span class="t-dot"></span>monday.com</span>
+    <span class="t-item"><span class="t-dot"></span>Carta</span>
+    <span class="t-item"><span class="t-dot"></span>ZoomInfo</span>
+    <span class="t-item"><span class="t-dot"></span>Udemy</span>
+    <span class="t-item"><span class="t-dot"></span>Square</span>
+    <span class="t-item"><span class="t-dot"></span>Airbnb</span>
+    <span class="t-item"><span class="t-dot"></span>Notion</span>
+    <span class="t-item"><span class="t-dot"></span>Grammarly</span>
+    <span class="t-item"><span class="t-dot"></span>HubSpot</span>
+    <span class="t-item"><span class="t-dot"></span>Rippling</span>
+    <span class="t-item"><span class="t-dot"></span>Webflow</span>
+    <span class="t-item"><span class="t-dot"></span>Ramp</span>
+    <span class="t-item"><span class="t-dot"></span>Wiz</span>
+    <span class="t-item"><span class="t-dot"></span>Klaviyo</span>
+    <span class="t-item"><span class="t-dot"></span>Vanta</span>
+    <span class="t-item"><span class="t-dot"></span>Brex</span>
+    <span class="t-item"><span class="t-dot"></span>Asana</span>
+    <span class="t-item"><span class="t-dot"></span>ClickUp</span>
+    <span class="t-item"><span class="t-dot"></span>Sprout Social</span>
+    <span class="t-item"><span class="t-dot"></span>Upwork</span>
+    <span class="t-item"><span class="t-dot"></span>monday.com</span>
+    <span class="t-item"><span class="t-dot"></span>Carta</span>
+    <span class="t-item"><span class="t-dot"></span>ZoomInfo</span>
+    <span class="t-item"><span class="t-dot"></span>Udemy</span>
+    <span class="t-item"><span class="t-dot"></span>Square</span>
+  </div>
+</div>
+
+<!-- VALUES -->
+<section class="sec canvas" id="values">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div class="eyebrow">Our Values</div>
+      <div class="sec-ttl">
+        <span class="serif">How we work</span>
+        <span class="sans">and what we believe</span>
+      </div>
+    </div>
+    <div class="val-grid">
+      <div class="val-card">
+        <div class="val-icon"><i class="ri-shield-star-line"></i></div>
+        <div class="val-name">Extreme Ownership</div>
+        <div class="val-desc">We take full responsibility for outcomes. No excuses, no finger-pointing — just ownership from start to finish.</div>
+      </div>
+      <div class="val-card">
+        <div class="val-icon"><i class="ri-award-line"></i></div>
+        <div class="val-name">Quality</div>
+        <div class="val-desc">We hold ourselves to a high standard. Good enough isn't good enough — we care about craft at every level.</div>
+      </div>
+      <div class="val-card">
+        <div class="val-icon"><i class="ri-user-star-line"></i></div>
+        <div class="val-name">Make Our Customers Heroes</div>
+        <div class="val-desc">Our customers' success is our success. We build for their wins, not our convenience.</div>
+      </div>
+      <div class="val-card">
+        <div class="val-icon"><i class="ri-discuss-line"></i></div>
+        <div class="val-name">Respectful Candor</div>
+        <div class="val-desc">We say what we mean with care. Direct feedback, honest conversations, and the courage to disagree respectfully.</div>
+      </div>
+      <div class="val-card">
+        <div class="val-icon"><i class="ri-flask-line"></i></div>
+        <div class="val-name">Curiosity &amp; Play</div>
+        <div class="val-desc">We stay curious, embrace experimentation, and believe some of the best ideas come from having fun with the work.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM PHOTOS -->
+<section id="team">
+  <div class="car-hd">
+    <div class="eyebrow">Life at AirOps</div>
+    <div class="car-ttl">
+      <span class="serif">One team,</span>
+      <span class="sans">one offsite at a time</span>
+    </div>
+  </div>
+  <div class="car-track" id="carTrack">
+    <div class="car-slide"><img src="../../../Downloads/IMG_2079.jpg" alt="Full AirOps team in Lisbon" loading="lazy"><div class="car-cap">Lisbon Company Offsite 2026</div></div>
+    <div class="car-slide"><img src="../../../Downloads/IMG_6303.jpg" alt="Team on boat at night, Ponte 25 de Abril bridge" loading="lazy"><div class="car-cap">Evening cruise, Tagus River</div></div>
+    <div class="car-slide"><img src="../../../Downloads/IMG_0605.jpg" alt="Group selfie on boat with champagne and bridge" loading="lazy"><div class="car-cap">Celebrating on the water</div></div>
+    <div class="car-slide"><img src="../../../Downloads/IMG_3131.jpg" alt="Four team members on boat deck" loading="lazy"><div class="car-cap">Boat day crew</div></div>
+    <div class="car-slide"><img src="../../../Downloads/IMG_0589.jpg" alt="Three teammates under colorful umbrella street" loading="lazy"><div class="car-cap">Rua Nova do Carvalho, Lisbon</div></div>
+    <div class="car-slide"><img src="../../../Downloads/IMG_0516.png" alt="Team lunch at Lisbon restaurant" loading="lazy"><div class="car-cap">Team lunch, Lisbon</div></div>
+    <div class="car-slide"><img src="../../../Downloads/IMG_0515.png" alt="Team on Lisbon city bus" loading="lazy"><div class="car-cap">Exploring the city</div></div>
+    <div class="car-slide"><img src="../../../Downloads/IMG_0596.jpg" alt="Three teammates in front of ornate tiled wall" loading="lazy"><div class="car-cap">Azulejo vibes</div></div>
+    <div class="car-slide"><img src="../../../Downloads/IMG_6763.jpg" alt="Mammel at Pioneer DJ decks in Lisbon bar" loading="lazy"><div class="car-cap">Mammel on the decks</div></div>
+  </div>
+  <div class="car-ctrl">
+    <button class="car-btn" id="carPrev" aria-label="Previous"><i class="ri-arrow-left-line"></i></button>
+    <button class="car-btn" id="carNext" aria-label="Next"><i class="ri-arrow-right-line"></i></button>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="sec canvas" id="benefits">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div class="eyebrow">Benefits &amp; Perks</div>
+      <div class="sec-ttl">
+        <span class="serif">We take care of</span>
+        <span class="sans">the whole person</span>
+      </div>
+    </div>
+    <div class="ben-grid">
+      <div class="ben-card"><div class="ben-icon"><i class="ri-heart-pulse-line"></i></div><div class="ben-name">Medical, Dental &amp; Vision</div><div class="ben-desc">Comprehensive health coverage for you and your family, with premium plans fully covered.</div></div>
+      <div class="ben-card"><div class="ben-icon"><i class="ri-bank-line"></i></div><div class="ben-name">401(k) with Matching</div><div class="ben-desc">Save for the future with company matching to help you build long-term wealth.</div></div>
+      <div class="ben-card"><div class="ben-icon"><i class="ri-home-office-line"></i></div><div class="ben-name">Remote-First + WFH Stipend</div><div class="ben-desc">Work from anywhere. We provide a home office stipend to set up your ideal workspace.</div></div>
+      <div class="ben-card"><div class="ben-icon"><i class="ri-parent-line"></i></div><div class="ben-name">Family Leave</div><div class="ben-desc">Generous parental leave for all parents — primary and secondary — when new family members arrive.</div></div>
+      <div class="ben-card"><div class="ben-icon"><i class="ri-robot-line"></i></div><div class="ben-name">AI Tool Allowance</div><div class="ben-desc">Monthly credits for AI tools so you can work smarter, experiment freely, and stay on the cutting edge.</div></div>
+      <div class="ben-card"><div class="ben-icon"><i class="ri-sun-line"></i></div><div class="ben-name">Unlimited PTO</div><div class="ben-desc">Take the time you need. We trust our team to manage their time and recharge when necessary.</div></div>
+      <div class="ben-card"><div class="ben-icon"><i class="ri-shield-check-line"></i></div><div class="ben-name">Life &amp; Disability Insurance</div><div class="ben-desc">Life insurance plus short and long-term disability coverage to protect you and your loved ones.</div></div>
+      <div class="ben-card"><div class="ben-icon"><i class="ri-plane-line"></i></div><div class="ben-name">Annual Company Offsites</div><div class="ben-desc">Come together for a week of strategy, connection, and fun — most recently in Lisbon.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OPEN ROLES -->
+<section class="sec" id="roles">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div class="eyebrow">Open Roles</div>
+      <div class="sec-ttl">
+        <span class="serif">Find your place</span>
+        <span class="sans">on the team</span>
+      </div>
+    </div>
+    <div class="dept-row" id="deptRow">
+      <button class="pill pill-on" onclick="filterJobs('all')">All</button>
+      <button class="pill pill-lt" onclick="filterJobs('engineering')">Engineering</button>
+      <button class="pill pill-lt" onclick="filterJobs('product')">Product</button>
+      <button class="pill pill-lt" onclick="filterJobs('sales')">Sales</button>
+      <button class="pill pill-lt" onclick="filterJobs('solutions')">Solutions</button>
+      <button class="pill pill-lt" onclick="filterJobs('marketing')">Marketing</button>
+      <button class="pill pill-lt" onclick="filterJobs('operations')">Operations</button>
+    </div>
+    <div class="jobs-meta" id="jobsMeta">19 open roles</div>
+    <div class="job-list" id="jobList">
+      <a href="https://jobs.ashbyhq.com/airops" class="job-item" data-dept="engineering"><div><div class="job-ttl">Senior Full-Stack Engineer</div><div class="job-meta2"><span class="job-dept">Engineering</span><span class="job-loc"><i class="ri-map-pin-line"></i>Remote</span></div></div><i class="ri-arrow-right-up-line job-arr"></i></a>
+      <a href="https://jobs.ashbyhq.com/airops" class="job-item" data-dept="engineering"><div><div class="job-ttl">Senior AI / ML Engineer</div><div class="job-meta2"><span class="job-dept">Engineering</span><span class="job-loc"><i class="ri-map-pin-line"></i>Remote</span></div></div><i class="ri-arrow-right-up-line job-arr"></i></a>
+      <a href="https://jobs.ashbyhq.com/airops" class="job-item" data-dept="engineering"><div><div class="job-ttl">Staff Engineer</div><div class="job-meta2"><span class="job-dept">Engineering</span><span class="job-loc"><i class="ri-map-pin-line"></i>Remote</span></div></div><i class="ri-arrow-right-up-line job-arr"></i></a>
+      <a href="https://jobs.ashbyhq.com/airops" class="job-item" data-dept="engineering"><div><div class="job-ttl">Senior Backend Engineer</div><div class="job-meta2"><span class="job-dept">Engineering</span><span class="job-loc"><i class="ri-map-pin-line"></i>Remote</span></div></div><i class="ri-arrow-right-up-line job-arr"></i></a>
+      <a href="https://jobs.ashbyhq.com/airops" class="job-item" data-dept="engineering"><div><div class="job-ttl">Engineering Manager</div><div class="job-meta2"><span class="job-dept">Engineering</span><span class="job-loc"><i class="ri-map-pin-line"></i>Remote</span></div></div><i class="ri-arrow-right-up-line job-arr"></i></a>
+      <a href="https://jobs.ashbyhq.com/airops" class="job-item" data-dept="product"><div><div class="job-ttl">Senior Product Manager</div><div class="job-meta2"><span class="job-dept">Product</span><span class="job-loc"><i class="ri-map-pin-line"></i>Remote</span></div></div><i class="ri-arrow-right-up-line job-arr"></i></a>
+      <a href="https://jobs.ashbyhq.com/airops" class="job-item" data-dept="product"><div><div class="job-ttl">Senior Product Designer</div><div class="job-meta2"><span class="job-dept">Product</span><span class="job-loc"><i class="ri-map-pin-line"></i>Remote</span></div></div><i class="ri-arrow-right-up-line job-arr"></i></a>
+      <a href="https://jobs.ashbyhq.com/airops" class="job-item" data-dept="sales"><div><div class="job-ttl">Account Executive, Mid-Market</div><div class="job-meta2"><span class="job-dept">Sales</span><span class="job-loc"><i class="ri-map-pin-line"></i>Remote — US</span></div></div><i class="ri-arrow-right-up-line job-arr"></i></a>
+      <a href="https://jobs.ashbyhq.com/airops" class="job-item" data-dept="sales"><div><div class="job-ttl">Account Executive, Enterprise</div><div class="job-meta2"><span class="job-dept">Sales</span><span class="job-loc"><i class="ri-map-pin-line"></i>Remote — US</span></div></div><i class="ri-arrow-right-up-line job-arr"></i></a>
+      <a href="https://jobs.ashbyhq.com/airops" class="job-item" data-dept="sales"><div><div class="job-ttl">Sales Development Representative</div><div class="job-meta2"><span class="job-dept">Sales</span><span class="job-loc"><i class="ri-map-pin-line"></i>Remote — US</span></div></div><i class="ri-arrow-right-up-line job-arr"></i></a>
+      <a href="https://jobs.ashbyhq.com/airops" class="job-item" data-dept="sales"><div><div class="job-ttl">Sales Manager</div><div class="job-meta2"><span class="job-dept">Sales</span><span class="job-loc"><i class="ri-map-pin-line"></i>Remote — US</span></div></div><i class="ri-arrow-right-up-line job-arr"></i></a>
+      <a href="https://jobs.ashbyhq.com/airops" class="job-item" data-dept="solutions"><div><div class="job-ttl">Solutions Engineer</div><div class="job-meta2"><span class="job-dept">Solutions</span><span class="job-loc"><i class="ri-map-pin-line"></i>Remote</span></div></div><i class="ri-arrow-right-up-line job-arr"></i></a>
+      <a href="https://jobs.ashbyhq.com/airops" class="job-item" data-dept="solutions"><div><div class="job-ttl">Customer Success Manager</div><div class="job-meta2"><span class="job-dept">Solutions</span><span class="job-loc"><i class="ri-map-pin-line"></i>Remote</span></div></div><i class="ri-arrow-right-up-line job-arr"></i></a>
+      <a href="https://jobs.ashbyhq.com/airops" class="job-item" data-dept="solutions"><div><div class="job-ttl">Implementation Manager</div><div class="job-meta2"><span class="job-dept">Solutions</span><span class="job-loc"><i class="ri-map-pin-line"></i>Remote</span></div></div><i class="ri-arrow-right-up-line job-arr"></i></a>
+      <a href="https://jobs.ashbyhq.com/airops" class="job-item" data-dept="marketing"><div><div class="job-ttl">Content Marketing Manager</div><div class="job-meta2"><span class="job-dept">Marketing</span><span class="job-loc"><i class="ri-map-pin-line"></i>Remote</span></div></div><i class="ri-arrow-right-up-line job-arr"></i></a>
+      <a href="https://jobs.ashbyhq.com/airops" class="job-item" data-dept="marketing"><div><div class="job-ttl">Demand Generation Manager</div><div class="job-meta2"><span class="job-dept">Marketing</span><span class="job-loc"><i class="ri-map-pin-line"></i>Remote</span></div></div><i class="ri-arrow-right-up-line job-arr"></i></a>
+      <a href="https://jobs.ashbyhq.com/airops" class="job-item" data-dept="marketing"><div><div class="job-ttl">Product Marketing Manager</div><div class="job-meta2"><span class="job-dept">Marketing</span><span class="job-loc"><i class="ri-map-pin-line"></i>Remote</span></div></div><i class="ri-arrow-right-up-line job-arr"></i></a>
+      <a href="https://jobs.ashbyhq.com/airops" class="job-item" data-dept="operations"><div><div class="job-ttl">Revenue Operations Manager</div><div class="job-meta2"><span class="job-dept">Operations</span><span class="job-loc"><i class="ri-map-pin-line"></i>Remote</span></div></div><i class="ri-arrow-right-up-line job-arr"></i></a>
+      <a href="https://jobs.ashbyhq.com/airops" class="job-item" data-dept="operations"><div><div class="job-ttl">People Operations Manager</div><div class="job-meta2"><span class="job-dept">Operations</span><span class="job-loc"><i class="ri-map-pin-line"></i>Remote</span></div></div><i class="ri-arrow-right-up-line job-arr"></i></a>
+    </div>
+    <div style="margin-top:32px;">
+      <a href="https://jobs.ashbyhq.com/airops" class="btn-p">View all roles on Ashby <i class="ri-external-link-line"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="proc-sec" id="process">
+  <div class="proc-inner">
+    <div class="proc-hd">
+      <div class="eyebrow dk">The Process</div>
+      <div class="proc-ttl">
+        <span class="serif">What to expect</span>
+        <span class="sans">when you apply</span>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">Step 01</div>
+        <div class="step-i"><i class="ri-phone-line"></i></div>
+        <div class="step-nm">Intro Call</div>
+        <div class="step-d">A 30-minute conversation with our recruiting team. We'll learn about your background and whether AirOps might be the right fit.</div>
+      </div>
+      <div class="step">
+        <div class="step-n">Step 02</div>
+        <div class="step-i"><i class="ri-user-2-line"></i></div>
+        <div class="step-nm">Hiring Manager Call</div>
+        <div class="step-d">A deeper conversation with the hiring manager. Expect to discuss your experience, how you approach problems, and what you'd bring to the team.</div>
+      </div>
+      <div class="step">
+        <div class="step-n">Step 03</div>
+        <div class="step-i"><i class="ri-presentation-line"></i></div>
+        <div class="step-nm">Work Product + Presentation</div>
+        <div class="step-d">A practical exercise relevant to your role. We want to see how you think and work — real problems similar to what you'd tackle on the job.</div>
+      </div>
+      <div class="step">
+        <div class="step-n">Step 04</div>
+        <div class="step-i"><i class="ri-team-line"></i></div>
+        <div class="step-nm">Follow-up 1-1s</div>
+        <div class="step-d">Conversations with key stakeholders. A chance to meet the team, ask questions, and make sure this is the right move for you.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+  <div class="cta-in">
+    <div class="eyebrow dk">Ready to join?</div>
+    <div class="cta-ttl">
+      <span class="serif" style="color:var(--on-dark)">Let's build something</span>
+      <span class="sans" style="color:var(--ig)">great together</span>
+    </div>
+    <p class="cta-body">We're hiring across engineering, product, sales, and more. If you're excited about AI and want to work on problems that matter, we'd love to hear from you.</p>
+    <div class="cta-btns">
+      <a href="https://jobs.ashbyhq.com/airops" class="btn-p">View all open roles <i class="ri-arrow-right-line"></i></a>
+      <a href="mailto:careers@airops.com" class="btn-od">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-row">
+    <div class="ft-logo">
+      <svg xmlns="http://www.w3.org/2000/svg" width="100" viewBox="0 0 100 32" fill="none" aria-label="AirOps">
+        <path d="M14.2683 8.35377V11.2588C12.9587 9.16447 10.9253 7.88086 8.40935 7.88086C3.03288 7.88086 0 11.833 0 17.1364C0 22.4735 3.06735 26.5608 8.47828 26.5608C10.9942 26.5608 12.9931 25.2772 14.2683 23.1829V26.0879H18.473V8.35377H14.2683ZM9.30543 23.0478C6.23809 23.0478 4.48039 20.2441 4.48039 17.1364C4.48039 14.0963 6.20362 11.4277 9.37436 11.4277C11.9937 11.4277 14.2339 13.2856 14.2339 17.0688C14.2339 20.7846 12.0971 23.0478 9.30543 23.0478Z" fill="currentColor"/>
+        <path d="M22.0938 8.35547V26.0896H26.5741V8.35547H22.0938Z" fill="currentColor"/>
+        <path d="M34.832 12.7461V8.3548H30.3516V26.0889H34.832V15.9551C34.832 13.3541 36.6586 12.307 38.3818 12.307C39.3813 12.307 40.4152 12.5772 40.9666 12.7799V8.05078C38.0372 8.05078 35.6246 9.77353 34.832 12.7461Z" fill="currentColor"/>
+        <path d="M42.0625 13.7594C42.0625 19.2655 45.9225 23.1839 51.4713 23.1839C57.0546 23.1839 60.8804 19.2655 60.8804 13.7594C60.8804 8.35475 57.0546 4.50391 51.4713 4.50391C45.9225 4.50391 42.0625 8.35475 42.0625 13.7594ZM56.3998 13.7594C56.3998 17.2049 54.5042 19.6708 51.4713 19.6708C48.404 19.6708 46.5429 17.2049 46.5429 13.7594C46.5429 10.4491 48.404 8.05073 51.4713 8.05073C54.5042 8.05073 56.3998 10.4491 56.3998 13.7594Z" fill="currentColor"/>
+        <path d="M73.3738 7.88086C70.7545 7.88086 68.6177 9.40093 67.4804 11.833V8.35377H63V31.9993H67.4804V22.9127C68.7556 25.1083 71.1336 26.5608 73.6496 26.5608C78.5435 26.5608 81.9555 22.8113 81.9555 17.4404C81.9555 11.7993 78.4057 7.88086 73.3738 7.88086ZM72.5811 23.2505C69.5827 23.2505 67.4804 20.7846 67.4804 17.2715C67.4804 13.6571 69.5827 11.1237 72.5811 11.1237C75.4417 11.1237 77.4751 13.7247 77.4751 17.4066C77.4751 20.8521 75.4417 23.2505 72.5811 23.2505Z" fill="currentColor"/>
+        <path d="M83.3906 19.9401C83.3906 23.1491 86.2856 26.5608 92.0757 26.5608C97.9002 26.5608 100.003 23.2167 100.003 20.6157C100.003 16.6297 95.212 15.9203 92.0068 15.3123C89.8355 14.9407 88.4569 14.6367 88.4569 13.4207C88.4569 12.0357 90.0078 11.1575 91.6621 11.1575C93.9023 11.1575 94.7639 12.6775 94.8329 14.2989H99.3133C99.3133 11.6641 97.4177 7.88086 91.5587 7.88086C86.4924 7.88086 83.9765 10.6845 83.9765 13.6909C83.9765 17.9809 88.836 18.42 92.0412 19.028C93.9023 19.3658 95.5221 19.7712 95.5221 21.0886C95.5221 22.406 93.9368 23.2842 92.248 23.2842C90.6626 23.2842 87.871 22.406 87.871 19.9401H83.3906Z" fill="currentColor"/>
+        <path d="M24.4093 6.19288C22.5697 6.19288 21.25 4.89943 21.25 3.13563C21.25 1.37184 22.5697 0 24.4093 0C26.1688 0 27.5685 1.37184 27.5685 3.13563C27.5685 4.89943 26.1688 6.19288 24.4093 6.19288Z" fill="currentColor"/>
+      </svg>
+    </div>
+    <div class="ft-links">
+      <a href="https://airops.com" class="ft-link">airops.com</a>
+      <a href="https://airops.com/blog" class="ft-link">Blog</a>
+      <a href="https://jobs.ashbyhq.com/airops" class="ft-link">All Open Roles</a>
+      <a href="mailto:careers@airops.com" class="ft-link">careers@airops.com</a>
+    </div>
+  </div>
+  <div class="ft-base">
+    <div class="ft-copy">&copy; 2026 AirOps &middot; All rights reserved</div>
+    <div class="ft-copy">Built with care &mdash; Lisbon &amp; everywhere</div>
+  </div>
+  <div class="ft-wm" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 32" fill="none">
+      <path d="M14.2683 8.35377V11.2588C12.9587 9.16447 10.9253 7.88086 8.40935 7.88086C3.03288 7.88086 0 11.833 0 17.1364C0 22.4735 3.06735 26.5608 8.47828 26.5608C10.9942 26.5608 12.9931 25.2772 14.2683 23.1829V26.0879H18.473V8.35377H14.2683ZM9.30543 23.0478C6.23809 23.0478 4.48039 20.2441 4.48039 17.1364C4.48039 14.0963 6.20362 11.4277 9.37436 11.4277C11.9937 11.4277 14.2339 13.2856 14.2339 17.0688C14.2339 20.7846 12.0971 23.0478 9.30543 23.0478Z" fill="currentColor"/>
+      <path d="M22.0938 8.35547V26.0896H26.5741V8.35547H22.0938Z" fill="currentColor"/>
+      <path d="M34.832 12.7461V8.3548H30.3516V26.0889H34.832V15.9551C34.832 13.3541 36.6586 12.307 38.3818 12.307C39.3813 12.307 40.4152 12.5772 40.9666 12.7799V8.05078C38.0372 8.05078 35.6246 9.77353 34.832 12.7461Z" fill="currentColor"/>
+      <path d="M42.0625 13.7594C42.0625 19.2655 45.9225 23.1839 51.4713 23.1839C57.0546 23.1839 60.8804 19.2655 60.8804 13.7594C60.8804 8.35475 57.0546 4.50391 51.4713 4.50391C45.9225 4.50391 42.0625 8.35475 42.0625 13.7594ZM56.3998 13.7594C56.3998 17.2049 54.5042 19.6708 51.4713 19.6708C48.404 19.6708 46.5429 17.2049 46.5429 13.7594C46.5429 10.4491 48.404 8.05073 51.4713 8.05073C54.5042 8.05073 56.3998 10.4491 56.3998 13.7594Z" fill="currentColor"/>
+      <path d="M73.3738 7.88086C70.7545 7.88086 68.6177 9.40093 67.4804 11.833V8.35377H63V31.9993H67.4804V22.9127C68.7556 25.1083 71.1336 26.5608 73.6496 26.5608C78.5435 26.5608 81.9555 22.8113 81.9555 17.4404C81.9555 11.7993 78.4057 7.88086 73.3738 7.88086ZM72.5811 23.2505C69.5827 23.2505 67.4804 20.7846 67.4804 17.2715C67.4804 13.6571 69.5827 11.1237 72.5811 11.1237C75.4417 11.1237 77.4751 13.7247 77.4751 17.4066C77.4751 20.8521 75.4417 23.2505 72.5811 23.2505Z" fill="currentColor"/>
+      <path d="M83.3906 19.9401C83.3906 23.1491 86.2856 26.5608 92.0757 26.5608C97.9002 26.5608 100.003 23.2167 100.003 20.6157C100.003 16.6297 95.212 15.9203 92.0068 15.3123C89.8355 14.9407 88.4569 14.6367 88.4569 13.4207C88.4569 12.0357 90.0078 11.1575 91.6621 11.1575C93.9023 11.1575 94.7639 12.6775 94.8329 14.2989H99.3133C99.3133 11.6641 97.4177 7.88086 91.5587 7.88086C86.4924 7.88086 83.9765 10.6845 83.9765 13.6909C83.9765 17.9809 88.836 18.42 92.0412 19.028C93.9023 19.3658 95.5221 19.7712 95.5221 21.0886C95.5221 22.406 93.9368 23.2842 92.248 23.2842C90.6626 23.2842 87.871 22.406 87.871 19.9401H83.3906Z" fill="currentColor"/>
+      <path d="M24.4093 6.19288C22.5697 6.19288 21.25 4.89943 21.25 3.13563C21.25 1.37184 22.5697 0 24.4093 0C26.1688 0 27.5685 1.37184 27.5685 3.13563C27.5685 4.89943 26.1688 6.19288 24.4093 6.19288Z" fill="currentColor"/>
+    </svg>
+  </div>
+</footer>
+
+<script>
+  function filterJobs(dept) {
+    const jobs = document.querySelectorAll('.job-item');
+    const btns = document.querySelectorAll('#deptRow .pill');
+    let count = 0;
+    jobs.forEach(j => {
+      const show = dept === 'all' || j.dataset.dept === dept;
+      j.style.display = show ? 'flex' : 'none';
+      if (show) count++;
+    });
+    btns.forEach(b => {
+      const d = b.getAttribute('onclick').match(/'(.+?)'/)[1];
+      b.className = 'pill ' + (d === dept ? 'pill-on' : 'pill-lt');
+    });
+    document.getElementById('jobsMeta').textContent = count + ' open role' + (count !== 1 ? 's' : '');
+  }
+
+  const track = document.getElementById('carTrack');
+  const STRIDE = 488;
+  document.getElementById('carNext').onclick = () => track.scrollBy({ left:  STRIDE, behavior: 'smooth' });
+  document.getElementById('carPrev').onclick = () => track.scrollBy({ left: -STRIDE, behavior: 'smooth' });
+</script>
+</body>
+</html>
